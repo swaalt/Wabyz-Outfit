@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ios-bg text-ios-label;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply px-4 max-w-2xl mx-auto;
+  }
+
+  .ios-card {
+    @apply bg-ios-card rounded-ios shadow-sm;
+  }
+
+  .ios-button {
+    @apply px-4 py-2 rounded-ios font-semibold transition-colors;
+  }
+
+  .ios-button-primary {
+    @apply ios-button bg-ios-blue text-white hover:opacity-80;
+  }
+
+  .ios-button-secondary {
+    @apply ios-button bg-ios-card text-ios-blue border border-ios-separator;
+  }
+}
