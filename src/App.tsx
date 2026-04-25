@@ -1,21 +1,46 @@
-export default function App() {
-  return (
-    <div className="min-h-screen bg-ios-bg">
-      <div className="page-container py-8">
-        <header className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-wabyz-primary mb-2">
-            Wabyz Outfit
-          </h1>
-          <p className="text-ios-secondary">
-            AI-powered outfit management for your style
-          </p>
-        </header>
-        <main className="bg-ios-card rounded-ios p-6 shadow-sm">
-          <p className="text-ios-label text-center">
-            Welcome to Wabyz Outfit! Project setup is complete.
-          </p>
-        </main>
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useAuthStore } from '@/store/useAuthStore'
+import Login from '@/pages/Auth/Login'
+import Home from '@/pages/Home'
+import Closet from '@/pages/Closet'
+import OutfitBuilder from '@/pages/OutfitBuilder'
+import Outfits from '@/pages/Outfits'
+import BottomNav from '@/components/BottomNav'
+
+function App() {
+  const { user, isLoading, initAuth } = useAuthStore()
+
+  useEffect(() => {
+    initAuth()
+  }, [initAuth])
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <p>Loading...</p>
       </div>
-    </div>
-  );
+    )
+  }
+
+  if (!user) {
+    return <Login />
+  }
+
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-ios-bg pb-20 lg:pb-0">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/closet" element={<Closet />} />
+          <Route path="/outfits/new" element={<OutfitBuilder />} />
+          <Route path="/outfits" element={<Outfits />} />
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+        <BottomNav />
+      </div>
+    </BrowserRouter>
+  )
 }
+
+export default App
