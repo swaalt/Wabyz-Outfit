@@ -9,6 +9,7 @@ import Outfits from '@/pages/Outfits'
 import OutfitDetail from '@/pages/OutfitDetail'
 import Compare from '@/pages/Compare'
 import BottomNav from '@/components/BottomNav'
+import SideNav from '@/components/SideNav'
 import AvatarPage from '@/pages/Avatar'
 import Collections from '@/pages/Collections'
 import CollectionDetail from '@/pages/CollectionDetail'
@@ -32,22 +33,36 @@ function App() {
     return <Login />
   }
 
+  const appRoutes = (
+    <>
+      <Route path="/" element={<Home />} />
+      <Route path="/closet" element={<Closet />} />
+      <Route path="/outfits/new" element={<OutfitBuilder />} />
+      <Route path="/outfits" element={<Outfits />} />
+      <Route path="/outfits/:id" element={<OutfitDetail />} />
+      <Route path="/collections" element={<Collections />} />
+      <Route path="/collections/:id" element={<CollectionDetail />} />
+      <Route path="/avatar" element={<AvatarPage />} />
+      <Route path="/compare" element={<Compare />} />
+      <Route path="*" element={<Navigate to="/" />} />
+    </>
+  )
+
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-ios-bg pb-20 lg:pb-0">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/closet" element={<Closet />} />
-          <Route path="/outfits/new" element={<OutfitBuilder />} />
-          <Route path="/outfits" element={<Outfits />} />
-          <Route path="/outfits/:id" element={<OutfitDetail />} />
-          <Route path="/compare" element={<Compare />} />
-          <Route path="/avatar" element={<AvatarPage />} />
-          <Route path="/collections" element={<Collections />} />
-          <Route path="/collections/:id" element={<CollectionDetail />} />
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-        <BottomNav />
+      <div className="min-h-screen bg-ios-bg">
+        {/* Desktop layout: sidebar + main */}
+        <div className="hidden lg:flex">
+          <SideNav />
+          <main className="flex-1 ml-60 pb-8">
+            <Routes>{appRoutes}</Routes>
+          </main>
+        </div>
+        {/* Mobile / tablet layout: content + bottom nav */}
+        <div className="lg:hidden pb-20">
+          <Routes>{appRoutes}</Routes>
+          <BottomNav />
+        </div>
       </div>
     </BrowserRouter>
   )
