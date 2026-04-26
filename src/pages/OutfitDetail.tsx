@@ -5,6 +5,7 @@ import { useOutfits } from '@/hooks/useOutfits'
 import { useAvatar } from '@/hooks/useAvatar'
 import { AvatarRenderer } from '@/components/AvatarRenderer'
 import ScoreBreakdown from '@/components/ScoreBreakdown'
+import RecommendationPanel from '@/components/RecommendationPanel'
 
 const OutfitDetail = () => {
   const { id } = useParams<{ id: string }>()
@@ -91,19 +92,9 @@ const OutfitDetail = () => {
       )}
 
       {/* Recommendations */}
-      {outfit.geminiEvaluation?.recommendations && outfit.geminiEvaluation.recommendations.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-sm font-semibold text-ios-secondary mb-2">RECOMMENDATIONS</h2>
-          <div className="bg-white rounded-ios p-4 shadow-sm space-y-2">
-            {outfit.geminiEvaluation.recommendations.map((r, i) => (
-              <div key={i} className="flex items-start gap-2">
-                <span className="text-ios-blue mt-0.5">→</span>
-                <p className="text-sm">{r}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="mb-6">
+        <RecommendationPanel outfit={outfit} closet={closet} />
+      </div>
 
       {/* Garments used */}
       {outfitGarments.length > 0 && (
