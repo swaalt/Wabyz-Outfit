@@ -9,6 +9,8 @@ import Outfits from '@/pages/Outfits'
 import OutfitDetail from '@/pages/OutfitDetail'
 import BottomNav from '@/components/BottomNav'
 import AvatarPage from '@/pages/Avatar'
+import Collections from '@/pages/Collections'
+import CollectionDetail from '@/pages/CollectionDetail'
 
 function App() {
   const { user, isLoading, initAuth } = useAuthStore()
@@ -39,6 +41,8 @@ function App() {
           <Route path="/outfits" element={<Outfits />} />
           <Route path="/outfits/:id" element={<OutfitDetail />} />
           <Route path="/avatar" element={<AvatarPage />} />
+          <Route path="/collections" element={<Collections />} />
+          <Route path="/collections/:id" element={<CollectionDetail />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
         <BottomNav />

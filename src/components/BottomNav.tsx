@@ -9,6 +9,7 @@ const BottomNav = () => {
     { path: '/outfits/new', label: 'Create', icon: '✨' },
     { path: '/outfits', label: 'Outfits', icon: '🎨' },
     { path: '/avatar', label: 'Avatar', icon: '👤' },
+    { path: '/collections', label: 'Collections', icon: '📁' },
   ]
 
   return (
