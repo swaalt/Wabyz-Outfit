@@ -7,6 +7,7 @@ import Closet from '@/pages/Closet'
 import OutfitBuilder from '@/pages/OutfitBuilder'
 import Outfits from '@/pages/Outfits'
 import OutfitDetail from '@/pages/OutfitDetail'
+import Compare from '@/pages/Compare'
 import BottomNav from '@/components/BottomNav'
 import AvatarPage from '@/pages/Avatar'
 import Collections from '@/pages/Collections'
@@ -40,6 +41,7 @@ function App() {
           <Route path="/outfits/new" element={<OutfitBuilder />} />
           <Route path="/outfits" element={<Outfits />} />
           <Route path="/outfits/:id" element={<OutfitDetail />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="/avatar" element={<AvatarPage />} />
           <Route path="/collections" element={<Collections />} />
           <Route path="/collections/:id" element={<CollectionDetail />} />
