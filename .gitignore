@@ -27,6 +27,11 @@ android/
 ios/
 .capacitor/
 
+# Firebase
+functions/lib/
+functions/node_modules/
+.firebase/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

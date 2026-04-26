@@ -1,4 +1,4 @@
-import { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'com.wabyzoutfit.app',
@@ -9,10 +9,10 @@ const config: CapacitorConfig = {
   },
   plugins: {
     FirebaseAuthentication: {
-      skipNativeAuthentication: false,
-      providers: ['google', 'apple'],
+      skipNativeAuth: false,
+      providers: ['google.com'],
     },
   },
-};
+}
 
-export default config;
+export default config

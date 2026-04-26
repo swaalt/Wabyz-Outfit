@@ -8,10 +8,15 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "cap:init": "capacitor init --web-dir dist",
-    "cap:add:android": "capacitor add android",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:open": "npx cap open android",
+    "cap:build:android": "npm run build && npx cap sync",
     "cap:open:android": "capacitor open android",
-    "cap:build:android": "capacitor build android",
-    "cap:run:android": "capacitor run android"
+    "cap:run:android": "capacitor run android",
+    "deploy:vercel": "npm run build && npx vercel --prod",
+    "deploy:firebase": "npm run build && npx firebase-tools deploy --only hosting",
+    "deploy:functions": "npx firebase-tools deploy --only functions"
   },
   "dependencies": {
     "react": "^18.3.1",
